@@ -69,7 +69,7 @@ a {
   padding-inline: max(1.5rem, env(safe-area-inset-inline-start, 0px))
     max(1.5rem, env(safe-area-inset-inline-end, 0px));
   isolation: isolate;
-  overflow: clip;
+  overflow-x: clip;
 }
 
 /* Manchas detrás del cristal: dan algo que desenfoque sin imágenes externas. */
@@ -148,6 +148,12 @@ a {
   letter-spacing: -0.03em;
   line-height: 1.05;
   text-wrap: balance;
+}
+
+.registro-intro {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
 }
 
 .login-form {
