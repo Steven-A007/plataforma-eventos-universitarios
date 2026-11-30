@@ -41,6 +41,7 @@ export default function MisInscripciones() {
                 <span aria-hidden="true"> · </span>
                 {inscripcion.lugar}
               </p>
+              <p className="estado-chip">Cupo confirmado</p>
             </li>
           ))}
         </ul>
