@@ -46,22 +46,26 @@ export default function MisInscripciones() {
           <ul className="inscripciones-lista" role="list">
             {inscripciones.map((inscripcion) => (
               <li className="inscripcion" key={inscripcion.codigo}>
-                <span className="inscripcion__codigo">{inscripcion.codigo}</span>
-                <h2 className="inscripcion__titulo">{inscripcion.titulo}</h2>
-                <p className="inscripcion__meta">
-                  <time dateTime={inscripcion.fechaISO}>{inscripcion.fechaTexto}</time>
-                  <span aria-hidden="true"> · </span>
-                  {inscripcion.lugar}
-                </p>
-                <p className="estado-chip">Cupo confirmado</p>
-                <button
-                  className="cancelar-inscripcion"
-                  type="button"
-                  aria-label={`Cancelar inscripción de ${inscripcion.titulo}`}
-                  onClick={handleCancelar}
-                >
-                  Cancelar inscripción
-                </button>
+                <div className="inscripcion__detalle">
+                  <span className="inscripcion__codigo">{inscripcion.codigo}</span>
+                  <h2 className="inscripcion__titulo">{inscripcion.titulo}</h2>
+                  <p className="inscripcion__meta">
+                    <time dateTime={inscripcion.fechaISO}>{inscripcion.fechaTexto}</time>
+                    <span aria-hidden="true"> · </span>
+                    {inscripcion.lugar}
+                  </p>
+                </div>
+                <div className="inscripcion__acciones">
+                  <p className="estado-chip">Cupo confirmado</p>
+                  <button
+                    className="cancelar-inscripcion"
+                    type="button"
+                    aria-label={`Cancelar inscripción de ${inscripcion.titulo}`}
+                    onClick={handleCancelar}
+                  >
+                    Cancelar inscripción
+                  </button>
+                </div>
               </li>
             ))}
           </ul>
