@@ -19,6 +19,7 @@
   --enlace-hover: #6f1036;
   --sobre-sello: #ffffff;
   --curva-entrada: cubic-bezier(0.23, 1, 0.32, 1);
+  --linea-sutil: rgba(29, 23, 38, 0.12);
 
   /* Tema claro explícito: el usuario eligió esta dirección, no la del sistema. */
   color-scheme: light;
@@ -164,6 +165,59 @@ a {
 .inscripciones-panel {
   inline-size: min(48rem, 100%);
   gap: 1.25rem;
+}
+
+.inscripciones-lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--linea-sutil);
+}
+
+.inscripcion {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--linea-sutil);
+}
+
+.inscripcion__detalle {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.inscripcion__codigo {
+  color: var(--tinta-suave);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.inscripcion__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.inscripcion__meta {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+.estado-chip {
+  justify-self: start;
+  margin: 0;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--linea-sutil);
+  border-radius: 999px;
+  color: var(--sello-entrada);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .login-form {
