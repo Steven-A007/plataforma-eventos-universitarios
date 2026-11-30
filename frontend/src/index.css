@@ -20,6 +20,10 @@
   --sobre-sello: #ffffff;
   --curva-entrada: cubic-bezier(0.23, 1, 0.32, 1);
   --linea-sutil: rgba(29, 23, 38, 0.12);
+  --neutro: #f0edf2;
+  --neutro-hover: #e7e2ea;
+  --neutro-activo: #ded7e2;
+  --neutro-tinta: #3c3446;
 
   /* Tema claro explícito: el usuario eligió esta dirección, no la del sistema. */
   color-scheme: light;
@@ -218,6 +222,54 @@ a {
   color: var(--sello-entrada);
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+.inscripcion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cancelar-inscripcion {
+  min-block-size: 44px;
+  padding-inline: 1rem;
+  border: 1px solid var(--linea-sutil);
+  border-radius: 6px;
+  background: var(--neutro);
+  color: var(--neutro-tinta);
+  cursor: pointer;
+  font: 500 0.875rem var(--font-body);
+  transition: background-color 150ms var(--curva-entrada),
+    color 150ms var(--curva-entrada);
+}
+
+.cancelar-inscripcion:hover {
+  background: var(--neutro-hover);
+  color: var(--sello-entrada);
+}
+
+.cancelar-inscripcion:active {
+  background: var(--neutro-activo);
+}
+
+.inscripciones-vacio {
+  margin: 0;
+  padding-block: 1.5rem;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.inscripciones-vacio a {
+  color: var(--enlace);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.inscripciones-vacio a:hover {
+  color: var(--enlace-hover);
+  text-decoration-thickness: 2px;
 }
 
 .login-form {
