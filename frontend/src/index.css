@@ -59,7 +59,8 @@ a {
   -webkit-tap-highlight-color: rgba(142, 23, 70, 0.25);
 }
 
-.login-page {
+.login-page,
+.inscripciones-page {
   position: relative;
   display: grid;
   place-items: center;
@@ -74,7 +75,9 @@ a {
 
 /* Manchas detrás del cristal: dan algo que desenfoque sin imágenes externas. */
 .login-page::before,
-.login-page::after {
+.login-page::after,
+.inscripciones-page::before,
+.inscripciones-page::after {
   content: '';
   position: absolute;
   z-index: -1;
@@ -83,7 +86,8 @@ a {
   opacity: 0.55;
 }
 
-.login-page::before {
+.login-page::before,
+.inscripciones-page::before {
   inset-block-start: -6rem;
   inset-inline-start: -4rem;
   inline-size: 26rem;
@@ -91,7 +95,8 @@ a {
   background: var(--mancha-fucsia);
 }
 
-.login-page::after {
+.login-page::after,
+.inscripciones-page::after {
   inset-block-end: -6rem;
   inset-inline-end: -4rem;
   inline-size: 22rem;
@@ -154,6 +159,11 @@ a {
   margin: 0;
   color: var(--tinta-suave);
   font-size: 0.9375rem;
+}
+
+.inscripciones-panel {
+  inline-size: min(48rem, 100%);
+  gap: 1.25rem;
 }
 
 .login-form {
