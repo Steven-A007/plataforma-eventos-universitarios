@@ -45,6 +45,7 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.5;
+  overflow-wrap: break-word;
   text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
@@ -172,6 +173,7 @@ a {
 }
 
 .inscripciones-lista {
+  container: inscripciones / inline-size;
   display: grid;
   margin: 0;
   padding: 0;
@@ -393,8 +395,21 @@ a {
   }
 }
 
+@container inscripciones (inline-size > 34rem) {
+  .inscripcion {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .inscripcion__acciones {
+    justify-content: flex-end;
+  }
+}
+
 @media (pointer: coarse) {
-  .field input {
+  .field input,
+  .cancelar-inscripcion {
     min-block-size: 52px;
   }
 }
