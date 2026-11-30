@@ -12,7 +12,14 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Registro />} />
-          <Route element={<ProtectedRoute allowedRoles={[ROLES.ESTUDIANTE]} />}>
+          <Route
+            element={
+              <ProtectedRoute
+                allowedRoles={[ROLES.ESTUDIANTE]}
+                devBypass={import.meta.env.DEV}
+              />
+            }
+          >
             <Route path="/mis-inscripciones" element={<MisInscripciones />} />
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />
