@@ -24,6 +24,10 @@ const inscripciones = [
 ]
 
 export default function MisInscripciones() {
+  const handleCancelar = () => {
+    // TODO: conectar con DELETE /api/eventos/:id/inscripcion cuando exista el backend
+  }
+
   return (
     <main className="inscripciones-page">
       <section className="glass-card inscripciones-panel">
@@ -42,6 +46,14 @@ export default function MisInscripciones() {
                 {inscripcion.lugar}
               </p>
               <p className="estado-chip">Cupo confirmado</p>
+              <button
+                className="cancelar-inscripcion"
+                type="button"
+                aria-label={`Cancelar inscripción de ${inscripcion.titulo}`}
+                onClick={handleCancelar}
+              >
+                Cancelar inscripción
+              </button>
             </li>
           ))}
         </ul>
