@@ -267,6 +267,7 @@ a {
   font-weight: 600;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  transition: color 150ms var(--curva-entrada);
 }
 
 .inscripciones-vacio a:hover {
@@ -392,6 +393,15 @@ a {
 @media (prefers-reduced-motion: no-preference) {
   .glass-card {
     animation: login-rise 260ms var(--curva-entrada) both;
+  }
+
+  .cancelar-inscripcion {
+    transition: background-color 150ms var(--curva-entrada),
+      color 150ms var(--curva-entrada), transform 120ms var(--curva-entrada);
+  }
+
+  .cancelar-inscripcion:active {
+    transform: scale(0.98);
   }
 }
 
