@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
 // TODO: reemplazar por GET /api/mis-inscripciones cuando exista el backend.
@@ -26,6 +27,10 @@ const inscripciones = [
 ]
 
 export default function MisInscripciones() {
+  useEffect(() => {
+    document.title = 'Mis inscripciones | Eventos UTEC'
+  }, [])
+
   const handleCancelar = () => {
     // TODO: conectar con DELETE /api/eventos/:id/inscripcion cuando exista el backend
   }
