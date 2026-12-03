@@ -1,111 +1,431 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Lienzo claro del campus; la credencial sigue siendo el único elemento elevado. */
+  --lienzo-campus: #f5f3f8;
+  --mancha-fucsia: #f0b8d3;
+  --mancha-azul: #b9c8f5;
+  --credencial: rgba(255, 255, 255, 0.62);
+  --credencial-borde: rgba(255, 255, 255, 0.85);
+  --tinta: #1d1726;
+  --tinta-suave: #5d5468;
+  --campo: #ffffff;
+  --campo-tinta: #1d1726;
+  --campo-borde: #8b8094;
+  --campo-borde-hover: #6f647b;
+  --campo-placeholder: #6b6470;
+  --sello-entrada: #8e1746;
+  --sello-entrada-hover: #a51f55;
+  --sello-entrada-activo: #6f1036;
+  --enlace: #8e1746;
+  --enlace-hover: #6f1036;
+  --sobre-sello: #ffffff;
+  --curva-entrada: cubic-bezier(0.23, 1, 0.32, 1);
+  --linea-sutil: rgba(29, 23, 38, 0.12);
+  --neutro: #f0edf2;
+  --neutro-hover: #e7e2ea;
+  --neutro-activo: #ded7e2;
+  --neutro-tinta: #3c3446;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Tema claro explícito: el usuario eligió esta dirección, no la del sistema. */
+  color-scheme: light;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--lienzo-campus);
+  color: var(--tinta);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  min-block-size: 100dvh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--enlace);
+  outline-offset: 2px;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(142, 23, 70, 0.25);
+}
+
+.login-page,
+.inscripciones-page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  padding-block: max(1.5rem, env(safe-area-inset-block-start, 0px))
+    max(1.5rem, env(safe-area-inset-block-end, 0px));
+  padding-inline: max(1.5rem, env(safe-area-inset-inline-start, 0px))
+    max(1.5rem, env(safe-area-inset-inline-end, 0px));
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+/* Manchas detrás del cristal: dan algo que desenfoque sin imágenes externas. */
+.login-page::before,
+.login-page::after,
+.inscripciones-page::before,
+.inscripciones-page::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+
+.login-page::before,
+.inscripciones-page::before {
+  inset-block-start: -6rem;
+  inset-inline-start: -4rem;
+  inline-size: 26rem;
+  block-size: 26rem;
+  background: var(--mancha-fucsia);
+}
+
+.login-page::after,
+.inscripciones-page::after {
+  inset-block-end: -6rem;
+  inset-inline-end: -4rem;
+  inline-size: 22rem;
+  block-size: 22rem;
+  background: var(--mancha-azul);
+}
+
+/* Perfil de elevación: solo borde translúcido, sin sombra dramática. */
+.glass-card {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  gap: 1rem;
+  inline-size: min(24rem, 100%);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid var(--credencial-borde);
+  border-radius: 20px;
+  background: var(--credencial);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.94);
+  }
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.glass-card__brand {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+
+.glass-card__logo {
   margin: 0;
+  color: var(--tinta-suave);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.glass-card__pass {
+  color: var(--tinta-suave);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.glass-card__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1rem + 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.registro-intro {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.inscripciones-panel {
+  inline-size: min(48rem, 100%);
+  gap: 1.25rem;
+}
+
+.inscripciones-lista {
+  container: inscripciones / inline-size;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--linea-sutil);
+}
+
+.inscripcion {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--linea-sutil);
+}
+
+.inscripcion__detalle {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.inscripcion__codigo {
+  color: var(--tinta-suave);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.inscripcion__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.inscripcion__meta {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+.estado-chip {
+  justify-self: start;
+  margin: 0;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--linea-sutil);
+  border-radius: 999px;
+  color: var(--sello-entrada);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.inscripcion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cancelar-inscripcion {
+  min-block-size: 44px;
+  padding-inline: 1rem;
+  border: 1px solid var(--linea-sutil);
+  border-radius: 6px;
+  background: var(--neutro);
+  color: var(--neutro-tinta);
+  cursor: pointer;
+  font: 500 0.875rem var(--font-body);
+  transition: background-color 150ms var(--curva-entrada),
+    color 150ms var(--curva-entrada);
+}
+
+.cancelar-inscripcion:hover {
+  background: var(--neutro-hover);
+  color: var(--sello-entrada);
+}
+
+.cancelar-inscripcion:active {
+  background: var(--neutro-activo);
+}
+
+.inscripciones-vacio {
+  margin: 0;
+  padding-block: 1.5rem;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.inscripciones-vacio a {
+  color: var(--enlace);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms var(--curva-entrada);
+}
+
+.inscripciones-vacio a:hover {
+  color: var(--enlace-hover);
+  text-decoration-thickness: 2px;
+}
+
+.login-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.required-mark {
+  color: var(--enlace);
+  font-weight: 600;
+}
+
+.field input {
+  min-block-size: 48px;
+  padding-inline: 1rem;
+  border: 1px solid var(--campo-borde);
+  border-radius: 6px;
+  background: var(--campo);
+  color: var(--campo-tinta);
+  font: inherit;
+  font-size: max(1rem, 1em);
+  transition: border-color 150ms var(--curva-entrada);
+}
+
+.field input:hover {
+  border-color: var(--campo-borde-hover);
+}
+
+.field input:focus-visible {
+  border-color: var(--sello-entrada);
+  outline: 2px solid var(--sello-entrada);
+  outline-offset: 2px;
+}
+
+.field input::placeholder {
+  color: var(--campo-placeholder);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  inline-size: 100%;
+  padding-inline-end: 3rem;
+}
+
+.password-eye {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  inset-block-start: 50%;
+  color: var(--campo-placeholder);
+  transform: translateY(-50%);
+}
+
+/* Focal point: el sello de entrada gana por contraste, no por tamaño. */
+.login-submit {
+  min-block-size: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--sello-entrada);
+  color: var(--sobre-sello);
+  cursor: pointer;
+  font: 600 1rem var(--font-display);
+  transition: background-color 150ms var(--curva-entrada),
+    transform 150ms var(--curva-entrada);
+}
+
+.login-submit:hover {
+  background: var(--sello-entrada-hover);
+}
+
+.login-submit:active {
+  background: var(--sello-entrada-activo);
+  transform: scale(0.97);
+}
+
+.signup-link {
+  margin: 0.25rem 0 0;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.signup-link a {
+  color: var(--enlace);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.signup-link a:hover {
+  color: var(--enlace-hover);
+  text-decoration-thickness: 2px;
+}
+
+@keyframes login-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-card {
+    animation: login-rise 260ms var(--curva-entrada) both;
+  }
+
+  .cancelar-inscripcion {
+    transition: background-color 150ms var(--curva-entrada),
+      color 150ms var(--curva-entrada), transform 120ms var(--curva-entrada);
+  }
+
+  .cancelar-inscripcion:active {
+    transform: scale(0.98);
+  }
+}
+
+@container inscripciones (inline-size > 34rem) {
+  .inscripcion {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .inscripcion__acciones {
+    justify-content: flex-end;
+  }
+}
+
+@media (pointer: coarse) {
+  .field input,
+  .cancelar-inscripcion {
+    min-block-size: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-submit:active {
+    transform: none;
+  }
 }
