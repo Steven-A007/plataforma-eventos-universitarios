@@ -108,3 +108,37 @@ git pull origin main
 - Los 5 integrantes deben tener commits y tareas asignadas en el tablero. Se revisa el historial.
 - Todos deben entender todo el sistema: la defensa oral es individual y pueden preguntar a cualquiera sobre cualquier parte, incluso código que no escribió.
 - Preguntas típicas de la defensa: cómo se resolvió la regla de negocio, qué pasa si dos usuarios hacen lo mismo a la vez, qué pasa si alguien modifica el token o el ID en la URL, por qué se valida en el backend y no solo en el front, y qué cambiaría si piden un tercer rol.
+
+## Requisitos
+
+- Git
+- Node.js (versión LTS reciente) y npm
+- PostgreSQL (o una cuenta de Supabase)
+
+## Instalación
+
+```bash
+git clone https://github.com/Steven-A007/plataforma-eventos-universitarios.git
+cd plataforma-eventos-universitarios
+
+# Backend
+cd backend
+npm install
+cp .env.example .env   # completar las variables
+
+# Frontend
+cd ../frontend
+npm install
+```
+
+## Ejecución
+
+```bash
+# Backend (http://localhost:3000)
+cd backend
+npm run dev
+
+# Frontend (http://localhost:5173)
+cd frontend
+npm run dev
+```
