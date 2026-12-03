@@ -89,7 +89,7 @@ git pull origin main
 
 ## 6. Scrum
 
-- Daily de 10 minutos, rotando quién la modera cada semana. Se anota en `docs/dailies.md`.
+- Daily de 10 minutos
 - Toda tarea está en el tablero, con responsable asignado.
 - Columnas: Backlog, En progreso, En revisión, Hecho.
   - Al empezar una tarea, se pasa a *En progreso* y se asigna a quien la hace.
